@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="hy"><head><meta charset="utf-8">
+<title>Manghal Club հավելված</title>
+<meta name="claude:search" content="Mobile food ordering app draft for Manghal Club, a shawarma, burger, pide and khachapuri place in Yerevan. Browse a photo menu, search, save favourites, fill a cart, choose pickup or delivery and call in the order. Large food photos, a double smash burger over fire that scrolling pulls apart into labelled layers and slams shut, deep green and white, in Armenian, Russian and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Manghal Club">
+<link rel="apple-touch-icon" href="img/icon.png"><link rel="icon" href="img/icon.png">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;800&family=Noto+Sans:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light;--g:#123f2c;--w:#fff;--p:#f3f5f1;--ink:#0f1a14;--mut:#5b6a61;--o:#ff7a1a;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}html,body{height:100%}
+body{margin:0;background:#dfe5dd;color:var(--ink);font:16px/1.4 "Noto Sans","Noto Sans Armenian",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;min-height:44px;transition:transform .18s var(--e),background .2s}button:active,a:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.15;letter-spacing:-.01em}h2{font-size:24px}h3{font-size:15px;font-weight:600;line-height:1.25}
+#app{position:relative;height:100%;height:100dvh;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0);max-width:480px;margin:auto;background:var(--w);display:flex;flex-direction:column;overflow:hidden}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:178px}main>section{display:none}main>section.on{display:block;animation:in .35s var(--e)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}@keyframes up{from{transform:translateY(100%)}}@keyframes pop{50%{transform:scale(1.35)}}
+.pad{padding:26px 18px 0}.mut{color:var(--mut);font-size:14px}[hidden]{display:none!important}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn{background:var(--g);color:#fff;border-radius:18px;font-weight:600;min-height:56px;width:100%;padding:8px 18px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none}.btn.l{background:var(--p);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="app">
+<style>
+header{display:flex;align-items:center;gap:8px;padding:12px 18px;flex:none}header h1{font-size:22px;flex:1;color:var(--g)}
+#lang{display:flex;background:var(--p);border-radius:14px}#lang button{padding:0 10px;font-size:14px;font-weight:600;color:var(--mut);border-radius:14px}#lang .on{background:var(--g);color:#fff}
+#me{width:44px;height:44px;flex:none;border-radius:14px;background:var(--p);color:var(--g);display:grid;place-items:center;font-weight:700;font-size:17px}#me.on{background:var(--o);color:#1a0d00}
+@media(max-width:375px){header{gap:6px;padding:12px 14px}header h1{font-size:17px}#lang button{padding:0 8px;font-size:13px}}
+#reg form{display:grid;gap:14px;margin-top:18px}#reg .er{color:#b3261e;font-size:14px;font-weight:600;margin-top:6px}#reg .mut{line-height:1.45}#reg .top{display:flex;gap:12px;align-items:start;justify-content:space-between}#reg .top button{width:44px;height:44px;flex:none;border-radius:14px;background:var(--p);display:grid;place-items:center}
+label .pre{position:relative;display:block}label .pre>span{position:absolute;left:16px;bottom:0;height:54px;display:flex;align-items:center;font-weight:600;font-size:16px}label .pre input{padding-left:68px}
+.btn:disabled{opacity:.55;cursor:default}#join{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--p);margin-bottom:16px}#join b{display:block;font-size:15px}#join span span{font-size:14px;color:var(--mut)}
+</style>
+<header><h1>Manghal Club</h1><div id="lang"><button data-lang="hy">Հայ</button><button data-lang="ru">Рус</button><button data-lang="en">Eng</button></div><button id="me" data-reg></button></header>
+<main id="main">
+<style>
+.x{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;padding:4px 18px;scrollbar-width:none}.x::-webkit-scrollbar{display:none}
+#hero article{position:relative;flex:0 0 88%;height:min(112vw,54vh,470px);min-height:330px;border-radius:30px;overflow:hidden;scroll-snap-align:center;background:var(--p)}
+#hero article>button:first-child{position:absolute;inset:0;width:100%}
+#hero .cap{position:absolute;inset:auto 0 0;padding:70px 20px 20px;background:linear-gradient(#0a1f1500,#0a1f15d9 62%);color:#fff;display:flex;align-items:end;gap:12px;pointer-events:none}#hero .cap>div{flex:1}#hero h2{font-size:28px;margin-bottom:4px}#hero .cap button{pointer-events:auto}
+#cats{margin-top:14px}#cats button{flex:0 0 88px;scroll-snap-align:start;font-size:13px;font-weight:600;line-height:1.2;display:flex;flex-direction:column;align-items:center}#cats span{display:block;width:80px;height:80px;border-radius:28px;overflow:hidden;background:var(--p);margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin-top:14px}
+.card{position:relative;display:flex;flex-direction:column}.pic{display:block;width:100%;aspect-ratio:1/.92;border-radius:24px;overflow:hidden;background:var(--p)}.pic img{transition:transform .5s var(--e)}.card:hover .pic img{transform:scale(1.04)}
+.dr .pic{background:#fff;border:1px solid #dfe4dc}.dr .pic img{object-fit:contain;padding:2px}
+.card h3{margin:10px 2px 6px;flex:1}.ft{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-left:2px;min-height:44px}.price{font-weight:800;font-size:17px;white-space:nowrap}.ask{font-size:13px;color:var(--mut)}
+.add{width:44px;height:44px;flex:none;border-radius:16px;background:var(--o);color:#1d0c00;display:grid;place-items:center}
+.q{display:flex;align-items:center;flex:none;background:var(--g);color:#fff;border-radius:16px}.q button{width:34px;height:44px;font-size:21px}.q b{min-width:16px;text-align:center}
+.heart{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:#ffffffd9;display:grid;place-items:center}.heart svg{width:20px;height:20px}.heart.on{color:#d92f1c}.heart.on svg{fill:currentColor}
+</style>
+<section id="home"><div id="story"><div class="pin"></div></div><div class="x" id="hero" style="margin-top:18px"></div>
+<div class="pad"><h2 data-t="cats"></h2></div><div class="x" id="cats"></div>
+<div id="make"><div class="pin"></div></div>
+<div class="pad"><h2 data-t="combo"></h2><div class="grid" id="top1"></div></div>
+<div class="pad"><h2 data-t="shaw"></h2><div class="grid" id="top2"></div></div></section>
+<style>
+.stick{position:sticky;top:0;background:#fffffff2;padding:4px 0 10px;z-index:2}.sr{position:relative;margin:0 18px}.sr svg{position:absolute;left:16px;top:16px;color:var(--mut)}.sr input{padding-left:50px}
+input,textarea{width:100%;background:var(--p);border:1px solid #8d9a92;border-radius:18px;padding:14px 16px;font-size:16px;min-height:54px}
+#chips{gap:8px;margin-top:8px}#chips button{flex:none;padding:0 17px;border-radius:16px;background:var(--p);font-weight:600;font-size:15px;scroll-snap-align:start}#chips .on{background:var(--g);color:#fff}
+</style>
+<section id="menu"><div class="stick"><div class="sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="find" type="search" data-p="find"></div><div class="x" id="chips"></div></div><div class="pad" style="padding-top:0"><div id="all"></div><p class="mut" style="margin-top:26px" data-t="src"></p></div></section>
+<style>
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0}.row .pic{aspect-ratio:1;border-radius:20px}.row h3{margin-bottom:4px}
+#mode{display:grid;grid-template-columns:1fr 1fr;background:var(--p);border-radius:20px;padding:5px;margin:16px 0}#mode button{border-radius:16px;font-weight:600;min-height:48px}#mode .on{background:var(--w);box-shadow:0 2px 10px #0f1a1420}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}label input,label textarea{margin-top:6px;font-weight:400}
+#sum{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:800;font-size:22px;margin:20px 0 16px;text-align:right}.stack>*+*{margin-top:10px}
+#empty{text-align:center;padding:26px 24px}#empty img{width:210px;height:210px;border-radius:50%;margin:0 auto 22px}#empty p{margin:8px 0 20px}
+</style>
+<section id="cart"><div id="empty"><img id="eimg" alt=""><h2 data-t="empty"></h2><p class="mut" data-t="empty2"></p><button class="btn" data-go="menu" data-t="openMenu"></button></div>
+<div class="pad" id="full" style="padding-top:8px"><h2 data-t="cart"></h2><div id="lines" style="margin-top:8px"></div><div id="mode"><button data-mode="pick" data-t="pick"></button><button data-mode="del" data-t="del"></button></div>
+<p id="paddr" class="mut" style="margin-bottom:16px"></p>
+<button type="button" id="join" data-reg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c1-4 4.200-6 8-6s7 2 8 6"/></svg><span><b data-t="reg"></b><span data-t="regWhy"></span></span></button><label><span data-t="name"></span><input id="name" autocomplete="name"></label>
+<label><span data-t="tel"></span><span class="pre"><span>+374</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="XX XX XX XX"></span></label>
+<label id="laddr"><span data-t="addr"></span><input id="addr" autocomplete="street-address"></label>
+<label><span data-t="note"></span><textarea id="note" rows="2" data-p="noteP"></textarea></label>
+<div id="sum"><span data-t="total"></span><span id="total"></span></div>
+<button class="btn" id="go" data-t="order"></button></div></section>
+<style>
+#info .top{position:relative;height:250px;margin:4px 18px 0;border-radius:30px;overflow:hidden}#info .top div{position:absolute;inset:auto 0 0;padding:70px 20px 20px;color:#fff;background:linear-gradient(#0a1f1500,#0a1f15e0 60%)}#info .top img{object-position:50% 36%}#info .top p{margin-top:6px;font-size:15px}
+.ct{display:flex;align-items:center;gap:14px;padding:12px;border-radius:24px;background:var(--p);color:inherit;text-decoration:none;margin-top:10px;transition:transform .18s var(--e)}.ct>span{flex:1}.ct b{display:block;font-size:17px;font-weight:600}.ct small{font-size:14px;color:var(--mut)}
+.ic{width:56px;height:56px;border-radius:19px;display:grid;place-items:center;color:#fff;flex:none}.ic svg{width:27px;height:27px}.lg{overflow:hidden;background:#fff}
+</style>
+<section id="info"><div class="top"><img id="iimg" alt=""><div><h2>Manghal Club</h2><p data-t="about"></p></div></div>
+<div class="pad" style="padding-top:8px">
+<a class="ct" href="tel:+37444471717"><i class="ic" style="background:#178a4c"><svg class="i" viewBox="0 0 24 24"><path d="M21 16.500v3a2 2 0 01-2.200 2A18.500 18.500 0 012.500 5.200 2 2 0 014.500 3h3a2 2 0 012 1.700c.1 1 .4 1.900.7 2.800a2 2 0 01-.5 2.100L8.500 10.800a15 15 0 004.700 4.700l1.200-1.200a2 2 0 012.100-.5c.9.3 1.800.6 2.800.7a2 2 0 011.700 2z"/></svg></i><span><small data-t="lTel"></small><b>044 47 17 17</b></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="ct" target="_blank" rel="noopener" href="https://wa.me/37444471717"><i class="ic" style="background:#1da851"><svg viewBox="0 0 24 24" fill="currentColor" width="27" height="27" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></i><span><small>WhatsApp</small><b>044 47 17 17</b></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="ct" target="_blank" rel="noopener" href="https://www.instagram.com/manghalclub"><i class="ic" style="background:linear-gradient(45deg,#e8731c,#cf2872 55%,#7a35b8)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><path d="M17.300 6.700h.01"/></svg></i><span><small>Instagram</small><b>@manghalclub</b></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="ct" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Khorenatsi+9%2F1+Yerevan"><i class="ic" style="background:var(--o)"><svg class="i" viewBox="0 0 24 24"><path d="M12 21.500s7.500-6.500 7.500-12a7.500 7.500 0 10-15 0c0 5.500 7.500 12 7.500 12z"/><circle cx="12" cy="9.500" r="2.600"/></svg></i><span><small data-t="lAddr"></small><b data-t="address"></b></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+<div class="ct" id="hrs" hidden><i class="ic" style="background:var(--g)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><small data-t="lHrs"></small><b id="hrsv"></b></span></div>
+<h2 style="margin-top:28px" data-t="del"></h2>
+<a class="ct" target="_blank" rel="noopener" href="https://eats.yandex.com/en-am/r/manghal_club_restaurant?placeSlug=manghal_club_rmf8l"><i class="ic lg"><img id="lya" alt=""></i><span><b>Yandex Eats</b></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="ct" target="_blank" rel="noopener" href="https://buy.am/hy/restaurants/manghalclub"><i class="ic lg"><img id="lbuy" alt=""></i><span><b>Buy.am</b></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+<p class="mut" style="margin-top:20px" data-t="draft"></p></div></section>
+</main>
+<style>
+#dock{position:absolute;inset:auto 0 0;padding:26px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(#fff0,#fff 45%);z-index:3;pointer-events:none}#dock>*{pointer-events:auto}
+#bar{background:var(--o);color:#1d0c00;justify-content:space-between;margin-bottom:9px;animation:in .3s var(--e)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--g);border-radius:26px;padding:6px;box-shadow:0 12px 30px #0f1a1433}
+nav button{color:#c3d3c9;font-size:13px;font-weight:500;position:relative;border-radius:20px;padding:7px 0 6px}nav svg.i{display:block;margin:0 auto 1px}nav .on{background:#fff;color:var(--g);font-weight:600}
+#n{position:absolute;top:3px;left:calc(50% + 5px);background:var(--o);color:#1d0c00;border-radius:11px;min-width:21px;font-weight:800;padding:0 5px;line-height:21px}#n.pop{animation:pop .35s}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:94vh;max-height:94dvh;overscroll-behavior:contain;border-radius:32px 32px 0 0;background:var(--w);color:var(--ink)}dialog[open]{animation:up .4s var(--e)}dialog::backdrop{background:#0a1f1599;backdrop-filter:blur(4px)}
+dialog .in{padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px))}#item .big{height:min(80vw,44vh,380px);background:var(--p)}#item.dr .big{background:#fff}#item.dr img{object-fit:contain;padding:20px}#item .heart{top:14px;right:14px}#item .x1{right:auto;left:14px}
+.bar{display:flex;align-items:center;gap:12px;margin-top:20px}.bar .q{border-radius:18px}.bar .q button{width:50px;height:56px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--p);padding:16px;border-radius:20px;margin:16px 0}
+</style>
+<div id="dock"><button class="btn" id="bar" data-go="cart" hidden></button>
+<nav><button data-go="home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-t="home"></span></button><button data-go="menu"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/></svg><span data-t="menu"></span></button><button data-go="cart"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg><span data-t="cart"></span><b id="n" hidden></b></button><button data-go="info"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8.500 8.500 0 01-12.300 7.600L4 21l1.400-4.500A8.500 8.500 0 1121 12z"/></svg><span data-t="info"></span></button></nav></div>
+<style>
+button,a,input,textarea{touch-action:manipulation}
+@media (hover:none){.card:hover .pic img{transform:none}}
+.typing #dock{display:none}.typing main{padding-bottom:40px}
+@media (max-width:359px){header{padding:10px 14px}header h1{font-size:18px}#lang button{padding:0 8px}.pad{padding-inline:14px}.x{padding-inline:14px}#hero h2{font-size:23px}h2{font-size:21px}.price{font-size:15px}.q button{width:29px}.row{grid-template-columns:68px minmax(0,1fr) auto;gap:10px}.row .q button{width:34px}.ct{gap:10px;padding:10px}.ct b{font-size:16px}#mode button{font-size:15px}#dock{padding-inline:8px}nav button{font-size:12px;letter-spacing:-.02em}#info .top,.sr{margin-inline:14px}}
+@media (orientation:landscape) and (max-height:500px){#app{max-width:none}header{padding-block:6px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}#hero article{flex-basis:44%;height:62vh;min-height:0}#info .top{height:150px}main{padding-bottom:110px}
+#dock{display:flex;gap:10px;align-items:stretch;padding:14px max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px))}#bar{margin:0;flex:0 0 300px;order:2}nav{flex:1;border-radius:20px;padding:4px}nav button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0}nav svg.i{margin:0}#n{left:8px}
+dialog{max-width:640px;border-radius:26px 26px 0 0}#item .big{height:44vh}}
+</style>
+<style>
+/* Motion */
+nav{position:relative}nav::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:20px;background:#fff;transform:translateX(calc(var(--i,0)*100%));transition:transform .45s cubic-bezier(.3,1.35,.5,1)}nav .on{background:none}
+nav .on svg.i{animation:hop .45s var(--e)}@keyframes hop{40%{transform:translateY(-5px) scale(1.12)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.95)}}@keyframes soft{from{opacity:.25;transform:translateY(38px) scale(.93)}}
+@supports (animation-timeline:view()){.card{animation:soft linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+.enter .card,.enter .ct,.enter #hero article,.enter #cats button,.enter .row{animation:rise .55s var(--e) both;animation-timeline:auto;animation-delay:calc(var(--k,8)*50ms)}
+.enter :nth-child(1){--k:0}.enter :nth-child(2){--k:1}.enter :nth-child(3){--k:2}.enter :nth-child(4){--k:3}.enter :nth-child(5){--k:4}.enter :nth-child(6){--k:5}.enter :nth-child(7){--k:6}.enter :nth-child(8){--k:7}
+#hero article>button img{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.12)}}
+.heart.on svg{animation:pop .4s}.add:active svg{transform:rotate(90deg)}.add svg{transition:transform .25s var(--e)}
+.ct[href^=tel] .ic svg{animation:ring 4s 1.5s infinite}@keyframes ring{0%,14%,100%{transform:none}2%,6%,10%{transform:rotate(16deg)}4%,8%,12%{transform:rotate(-16deg)}}
+.fly{position:absolute;z-index:9;pointer-events:none;border-radius:24px;object-fit:cover;box-shadow:0 14px 30px #0f1a1455}
+/* Scroll story */
+#app.night #dock{background:none}#app.night #bar{display:none}
+:is(#story,#make){position:relative;background:#0c0f0c}:is(#story,#make) .pin{position:sticky;top:0;overflow:hidden;color:#fff}
+:is(#story,#make) .show{cursor:default;background:radial-gradient(80% 42% at 50% 62%,#5a240b,#21130c 62%,#0c0f0c)}:is(#story,#make) .floor{display:none}:is(#story,#make) .stk{top:0;translate:-50% 0}
+:is(#story,#make) h2{position:absolute;left:18px;right:18px;top:20px;text-align:center;font-size:clamp(25px,8vw,36px)}
+:is(#story,#make) .hint{position:absolute;left:0;right:0;text-align:center;font-size:15px;color:#e8d9cb}:is(#story,#make) .hint svg{display:block;margin:4px auto 0;animation:nudge 1.5s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(8px)}}
+:is(#story,#make) .act{position:absolute;left:18px;right:18px}:is(#story,#make) .act .bar{margin:0;max-width:440px;margin-inline:auto}:is(#story,#make) .act .price{font-size:24px}:is(#story,#make) .act .btn{background:var(--o);color:#1d0c00}
+:is(#story,#make) .lab{position:absolute;left:0;top:0;font-size:14px;font-weight:600;white-space:nowrap;text-shadow:0 1px 6px #000}:is(#story,#make) svg.ln{position:absolute;inset:0;width:100%;height:100%;stroke:#ffd9b0;stroke-width:1.3;fill:#ffd9b0;pointer-events:none}
+@media (max-width:359px){:is(#story,#make) .lab{font-size:13px}}
+:is(#story,#make).flat .hint,:is(#story,#make).flat .lab,:is(#story,#make).flat .ln{display:none}:is(#story,#make).flat .show{--y:52%}:is(#story,#make).flat .stk{top:var(--y);translate:-50% -50%}:is(#story,#make).flat .pin{position:relative}:is(#story,#make).flat .act{bottom:76px}:is(#story,#make).flat h2{top:12px;font-size:24px}
+.cook{position:absolute;inset:0;width:100%;height:100%}.step{position:absolute;left:18px;right:18px;top:22px;text-align:center;font-weight:700;font-size:clamp(20px,6vw,28px);line-height:1.2;text-wrap:balance;opacity:0;color:#fff;pointer-events:none}#item .step{top:20px;left:64px;right:64px;font-size:18px}#make{margin-top:26px}
+/* Burger show */
+.show{position:absolute;inset:0;overflow:hidden;background:radial-gradient(75% 46% at 50% 66%,#5a240b,#21130c 62%,#0c0f0c);cursor:pointer}
+.show canvas{position:absolute;inset:0;width:100%;height:100%}
+.show .floor{position:absolute;left:4%;right:4%;top:calc(var(--y) + 15%);height:13%;border-radius:50%;background:radial-gradient(50% 50%,#000 25%,#2a140900)}
+.show .stk{position:absolute;left:50%;top:var(--y);width:min(88%,50vh,390px);aspect-ratio:1000/690;translate:-50% -50%}
+.show .stk img{position:absolute;left:50%;height:auto;translate:-50% -50%;will-change:transform;transition:opacity .13s linear;animation:none!important}.show .stk [data-l=L5]{left:0;top:0;width:100%;translate:none}.show .bob{position:absolute;inset:0;transform-origin:50% 92%}
+.live .bob{animation:bob 4.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) rotate(-.7deg)}}
+#hero .show{--y:43%}#item .show{--y:54%;position:relative;height:min(100vw,52vh,430px)}
+#item.dark{background:#0c0f0c;color:#fff}#item.dark .in>p{color:#cfd8d1!important}#item.dark .btn{background:var(--o);color:#1d0c00}#item.dark .in{position:relative;margin-top:-14px}#item.dark .in>*{animation:rise .6s .35s var(--e) both}#item.dark .in>*:nth-child(2){animation-delay:.5s}#item.dark .in>.bar{animation-delay:.65s}#item.dark.still .in>*{animation:none}
+#item .heart{color:var(--ink)}#item .heart.on{color:#d92f1c}#item.dark .ask{color:#cfd8d1}
+@media (orientation:landscape) and (max-height:500px){nav::before{top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:16px}#item .show{height:58vh}.show .stk{width:min(70%,46vh)}#hero .show{--y:38%}}
+</style>
+<dialog id="item"></dialog>
+<dialog id="reg" aria-labelledby="regh"><div class="in"><div class="top"><h2 id="regh"></h2><button data-close id="regx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="mut" style="margin-top:8px" data-t="regWhy"></p>
+<form id="regf" novalidate><label><span data-t="tel"></span><span class="pre"><span>+374</span><input id="rtel" type="tel" inputmode="tel" autocomplete="tel" placeholder="XX XX XX XX" aria-describedby="etel"></span><div class="er" id="etel" hidden data-t="needTel"></div></label><button class="btn" type="submit" id="regok"></button><button class="btn l" type="button" id="regdel" data-t="regDel"></button><p class="mut" data-t="regSafe"></p></form>
+</div></dialog>
+<dialog id="done"><div class="in"><h2 data-t="ready"></h2><p class="mut" style="margin-top:8px" data-t="ready2"></p><pre id="txt"></pre><div class="stack"><a class="btn" id="wa" target="_blank" rel="noopener" style="background:#0f7a3a"><svg viewBox="0 0 24 24" fill="currentColor" width="27" height="27" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-t="sendwa"></span></a><a class="btn l" href="tel:+37444471717"><span data-t="call"></span>044 47 17 17</a><button class="btn l" id="copy"></button><button class="btn l" id="clear" data-t="clear"></button><button class="btn l" data-close data-t="back"></button></div></div></dialog>
+</div>
+<script>const IMG={"Hadj": "img/Hadj.jpg", "Hinfo": "img/Hinfo.jpg", "Hmeg": "img/Hmeg.jpg", "Hpep": "img/Hpep.jpg", "Hsd": "img/Hsd.jpg", "Lbuy": "img/Lbuy.jpg", "Lya": "img/Lya.jpg", "adj": "img/adj.jpg", "be": "img/be.jpg", "br": "img/br.jpg", "bx": "img/bx.jpg", "c2": "img/c2.jpg", "c5": "img/c5.jpg", "cb": "img/cb.jpg", "ch": "img/ch.jpg", "cs": "img/cs.jpg", "dr": "img/dr.jpg", "f2": "img/f2.jpg", "f5": "img/f5.jpg", "fp": "img/fp.jpg", "fr": "img/fr.jpg", "h1": "img/h1.jpg", "h2": "img/h2.jpg", "h3": "img/h3.jpg", "ham": "img/ham.jpg", "ja": "img/ja.jpg", "jm": "img/jm.jpg", "jt": "img/jt.jpg", "k1": "img/k1.jpg", "k2": "img/k2.jpg", "k3": "img/k3.jpg", "lc": "img/lc.jpg", "lm": "img/lm.jpg", "m5": "img/m5.jpg", "meg": "img/meg.jpg", "p1": "img/p1.jpg", "p2": "img/p2.jpg", "pb": "img/pb.jpg", "pep": "img/pep.jpg", "pf": "img/pf.jpg", "pl": "img/pl.jpg", "ps": "img/ps.jpg", "pv": "img/pv.jpg", "px": "img/px.jpg", "s2": "img/s2.jpg", "s5": "img/s5.jpg", "sb": "img/sb.jpg", "sd": "img/sd.jpg", "sf": "img/sf.jpg", "sm": "img/sm.jpg", "sx": "img/sx.jpg", "t1": "img/t1.jpg", "t2": "img/t2.jpg", "tm": "img/tm.jpg", "tn": "img/tn.jpg", "wa": "img/wa.jpg", "z2": "img/z2.jpg", "z5": "img/z5.jpg", "L5": "img/L5.webp", "I1": "img/I1.webp", "I2": "img/I2.webp", "I3": "img/I3.webp", "I4": "img/I4.webp", "I5": "img/I5.webp", "I6": "img/I6.webp", "bt": "img/bt.webp", "K00": "img/K00.webp", "K01": "img/K01.webp", "K02": "img/K02.webp", "K03": "img/K03.webp", "K04": "img/K04.webp", "K05": "img/K05.webp", "K06": "img/K06.webp", "K07": "img/K07.webp", "K08": "img/K08.webp", "K09": "img/K09.webp", "K10": "img/K10.webp", "K11": "img/K11.webp", "K12": "img/K12.webp", "K13": "img/K13.webp", "K14": "img/K14.webp", "K15": "img/K15.webp", "K16": "img/K16.webp", "K17": "img/K17.webp", "K18": "img/K18.webp", "K19": "img/K19.webp", "K20": "img/K20.webp", "K21": "img/K21.webp", "K22": "img/K22.webp", "K23": "img/K23.webp", "K24": "img/K24.webp", "K25": "img/K25.webp", "K26": "img/K26.webp", "K27": "img/K27.webp", "K28": "img/K28.webp", "K29": "img/K29.webp", "K30": "img/K30.webp", "K31": "img/K31.webp", "K32": "img/K32.webp", "K33": "img/K33.webp", "K34": "img/K34.webp", "K35": "img/K35.webp", "K36": "img/K36.webp", "K37": "img/K37.webp", "K38": "img/K38.webp", "K39": "img/K39.webp", "K40": "img/K40.webp", "K41": "img/K41.webp", "K42": "img/K42.webp", "K43": "img/K43.webp", "K44": "img/K44.webp", "K45": "img/K45.webp", "K46": "img/K46.webp", "K47": "img/K47.webp", "K48": "img/K48.webp", "K49": "img/K49.webp", "K50": "img/K50.webp", "K51": "img/K51.webp", "y1": "img/y1.webp", "y2": "img/y2.webp"};</script>
+<script>{
+const HOURS='10:00–00:00'; // Working hours, shown in Contact
+const $=i=>document.getElementById(i),K='manghal-v2';
+const T={
+hy:{reg:'Գրանցվել',regMe:'Ձեր տվյալները',regWhy:'Մի անգամ գրեք հեռախոսահամարը, և պատվիրելիս այն արդեն լրացված կլինի։',tel:'Հեռախոսահամար',needTel:'Գրեք ճիշտ հեռախոսահամար, օրինակ՝ +374 XX XX XX XX',regDel:'Ջնջել տվյալները',regSafe:'Տվյալները պահվում են միայն ձեր սարքում, այս դիտարկիչում։ Սրճարանը դրանք ստանում է միայն ձեր ուղարկած պատվերի հետ։',home:'Գլխավոր',menu:'Մենյու',cart:'Զամբյուղ',info:'Կոնտակտ',cats:'Բաժիններ',combo:'Կոմբո',shaw:'Շաուրմա',all:'Բոլորը',fav:'Պահված',find:'Որոնել մենյուում',none:'Ոչինչ չգտնվեց։ Փորձեք այլ բառ կամ բաժին։',src:'Գները buy.am-ից են. պիդեի, խաչապուրիի, լահմաջոյի, խոզի շաուրմայի, հոթ-դոգ կոմբոյի և 0.33/0.5 լ գարեջրի գները՝ Yandex Eats-ից (2026 թ. դեկտեմբեր)։',empty:'Զամբյուղը դատարկ է',empty2:'Ավելացրեք ուտեստներ մենյուից։',openMenu:'Բացել մենյուն',pick:'Կվերցնեմ ինքս',del:'Առաքում',name:'Անուն',addr:'Առաքման հասցե',note:'Նշում խոհանոցին',noteP:'Օրինակ՝ առանց սոխի',total:'Ընդամենը',hint:'Թերթեք ներքև',order:'Պատրաստել պատվերը',about:'Շաուրմա, սմեշ բուրգեր, պիդե և խաչապուրի Երևանի կենտրոնում',lAddr:'Հասցե',address:'Խորենացի 9/1, Երևան',lTel:'Զանգահարել',lHrs:'Աշխատանքային ժամեր',draft:'Սա հավելվածի նախնական տարբերակն է։',ready:'Պատվերը պատրաստ է',ready2:'Այն դեռ ուղարկված չէ։ Ուղարկեք WhatsApp-ով կամ զանգահարեք։',sendwa:'Ուղարկել WhatsApp-ով',call:'Զանգել',copy:'Պատճենել տեքստը',copied:'Պատճենվեց',nocopy:'Նշեք տեքստը և պատճենեք ձեռքով',clear:'Պատվիրեցի, դատարկել զամբյուղը',back:'Վերադառնալ',ask:'Գինը՝ զանգով',plus:'+ ճշտվող գին',add:'Ավելացնել',close:'Փակել',save:'Պահել',needAddr:'Գրեք առաքման հասցեն',pickAt:'Վերցնելու հասցեն՝ Խորենացի 9/1'},
+ru:{reg:'Зарегистрироваться',regMe:'Ваши данные',regWhy:'Введите номер один раз, и при заказе он уже будет вписан.',tel:'Номер телефона',needTel:'Введите верный номер, например +374 XX XX XX XX',regDel:'Удалить данные',regSafe:'Данные хранятся только на вашем устройстве, в этом браузере. Кафе получает их только вместе с отправленным заказом.',home:'Главная',menu:'Меню',cart:'Корзина',info:'Контакты',cats:'Разделы',combo:'Комбо',shaw:'Шаурма',all:'Все',fav:'Избранное',find:'Поиск по меню',none:'Ничего не найдено. Попробуйте другое слово или раздел.',src:'Цены с buy.am; на пиде, хачапури, лахмаджо, шаурму со свининой, хот-дог комбо и пиво 0,33/0,5 л — с Yandex Eats (декабрь 2026).',empty:'Корзина пуста',empty2:'Добавьте блюда из меню.',openMenu:'Открыть меню',pick:'Самовывоз',del:'Доставка',name:'Имя',addr:'Адрес доставки',note:'Комментарий для кухни',noteP:'Например, без лука',total:'Итого',hint:'Листайте вниз',order:'Подготовить заказ',about:'Шаурма, смэш-бургеры, пиде и хачапури в центре Еревана',lAddr:'Адрес',address:'Хоренаци 9/1, Ереван',lTel:'Позвонить',lHrs:'Часы работы',draft:'Это предварительная версия приложения.',ready:'Заказ готов',ready2:'Он ещё не отправлен. Отправьте его в WhatsApp или позвоните.',sendwa:'Отправить в WhatsApp',call:'Позвонить',copy:'Скопировать текст',copied:'Скопировано',nocopy:'Выделите текст и скопируйте вручную',clear:'Заказ сделан, очистить корзину',back:'Вернуться',ask:'Цена по телефону',plus:'+ цена уточняется',add:'Добавить',close:'Закрыть',save:'Сохранить',needAddr:'Укажите адрес доставки',pickAt:'Забрать: Хоренаци 9/1'},
+en:{reg:'Sign up',regMe:'Your details',regWhy:'Enter your number once and it will be filled in when you order.',tel:'Phone number',needTel:'Enter a valid number, for example +374 XX XX XX XX',regDel:'Delete my details',regSafe:'Your details stay only on this device, in this browser. The cafe gets them only with an order you send.',home:'Home',menu:'Menu',cart:'Cart',info:'Contact',cats:'Sections',combo:'Combos',shaw:'Shawarma',all:'All',fav:'Saved',find:'Search the menu',none:'Nothing found. Try another word or section.',src:'Prices from buy.am; pide, khachapuri, lahmajo, pork shawarma, the hot dog combo and 0.33/0.5 l beer from Yandex Eats (December 2026).',empty:'Your cart is empty',empty2:'Add dishes from the menu.',openMenu:'Open menu',pick:'Pickup',del:'Delivery',name:'Name',addr:'Delivery address',note:'Note for the kitchen',noteP:'For example, no onion',total:'Total',hint:'Scroll down',order:'Prepare order',about:'Shawarma, smash burgers, pide and khachapuri in central Yerevan',lAddr:'Address',address:'9/1 Khorenatsi, Yerevan',lTel:'Call',lHrs:'Working hours',draft:'This is a draft of the app.',ready:'Your order is ready',ready2:'It has not been sent yet. Send it on WhatsApp or call.',sendwa:'Send on WhatsApp',call:'Call',copy:'Copy text',copied:'Copied',nocopy:'Select the text and copy it by hand',clear:'Ordered, empty the cart',back:'Go back',ask:'Price by phone',plus:'+ price to confirm',add:'Add',close:'Close',save:'Save',needAddr:'Enter the delivery address',pickAt:'Pick up at 9/1 Khorenatsi'}};
+// key, cover photo, names
+const C=[['s','sf','Շաուրմա','Шаурма','Shawarma'],['b','sd','Բուրգեր','Бургеры','Burgers'],['o','adj','Պիդե և խաչապուրի','Пиде и хачапури','Pide and khachapuri'],['l','lc','Լահմաջո','Лахмаджо','Lahmajo'],['c','cb','Կոմբո','Комбо','Combos'],['h','h1','Հոթ-դոգ','Хот-доги','Hot dogs'],['f','fr','Ֆրի և սոուսներ','Фри и соусы','Fries and sauces'],['d','c5','Ըմպելիք','Напитки','Drinks']];
+const chick=['Հավի միս, լոլիկ, կաղամբ, սոխ, կանաչի, կծու պղպեղ, Manghal Club և Ketchup Mix սոուսներ','Курица, помидор, капуста, лук, зелень, острый перец, соусы Manghal Club и Ketchup Mix','Chicken, tomato, cabbage, onion, herbs, hot pepper, Manghal Club and Ketchup Mix sauces'];
+const beef=(a,b,c)=>[a+', գաուդա, լոլիկ, հազար, սոխ, Ketchup Mix սոուս',b+', гауда, помидор, салат, лук, соус Ketchup Mix',c+', gouda, tomato, lettuce, onion, Ketchup Mix sauce'];
+const one=beef('Տավարի կոտլետ','Говяжья котлета','Beef patty'),two=beef('Տավարի կրկնակի կոտլետ','Двойная говяжья котлета','Double beef patty');
+const dog=(a,b,c)=>[a+', պանրային սոուս, մանանեխ, կետչուպ, մայոնեզ',b+', сырный соус, горчица, кетчуп, майонез',c+', cheese sauce, mustard, ketchup, mayonnaise'];
+const v=(n,l)=>[n+' '+l+' լ',n+' '+l.replace('.',',')+' л',n+' '+l+' l'];
+// id (same as photo), category, price in AMD (0 = confirm by phone), names, ingredients
+const M=[
+['sf','s',1700,['Հավի շաուրմա լոշիկով','Шаурма с курицей в лаваше','Chicken shawarma in flatbread'],chick],
+['sb','s',1200,['Հավի շաուրմա հացով','Шаурма с курицей в хлебе','Chicken shawarma in bread'],chick],
+['sx','s',2200,['Հավի շաուրմա լոշիկով XL','Шаурма с курицей в лаваше XL','Chicken shawarma in flatbread XL']],
+['pl','s',1700,['Խոզի շաուրմա լոշիկով','Шаурма со свининой в лаваше','Pork shawarma in flatbread'],['250 գ','250 г','250 g']],
+['pb','s',1200,['Խոզի շաուրմա հացով','Шаурма со свининой в хлебе','Pork shawarma in bread'],['250 գ','250 г','250 g']],
+['px','s',2400,['Խոզի շաուրմա լոշիկով XL','Шаурма со свининой в лаваше XL','Pork shawarma in flatbread XL'],['350 գ','350 г','350 g']],
+['bx','s',2700,['Շաուրմա բոքս','Шаурма бокс','Shawarma box'],['Հավի միս և Manghal Club սոուս՝ բոքսով','Курица и соус Manghal Club в боксе','Chicken with Manghal Club sauce in a box']],
+['sm','b',2400,['Դասական սմեշ բուրգեր','Классический смэш-бургер','Classic smash burger'],one],
+['sd','b',3000,['Դաբլ սմեշ բուրգեր','Двойной смэш-бургер','Double smash burger'],two],
+['br','b',2400,['Բուրգեր ռոլլ','Бургер-ролл','Burger roll'],one],
+['dr','b',3000,['Դաբլ բուրգեր ռոլլ','Двойной бургер-ролл','Double burger roll'],two],
+['adj','o',1600,['Աջարական խաչապուրի','Хачапури по-аджарски','Adjarian khachapuri'],['Հալված պանիր, ձու, կարագ','Расплавленный сыр, яйцо, масло','Melted cheese, egg, butter']],
+['meg','o',2800,['Մեգրելական խաչապուրի','Хачапури по-мегрельски','Megrelian khachapuri'],['Մոցարելլա, սուլուգունի, կարագ','Моцарелла, сулугуни, масло','Mozzarella, suluguni, butter']],
+['pep','o',1500,['Պեպերոնի պիդե','Пиде с пепперони','Pepperoni pide'],['Հալված պանիր, պեպերոնի, հալապենյո','Расплавленный сыр, пепперони, халапеньо','Melted cheese, pepperoni, pickled jalapeño']],
+['ham','o',1500,['Խոզապուխտով պիդե','Пиде с ветчиной','Ham pide'],['Հալված պանիր, խոզապուխտ, պղպեղ','Расплавленный сыр, ветчина, перец','Melted cheese, ham, peppers']],
+['pf','o',1500,['Տավարի մսով պիդե','Пиде с говядиной','Beef pide'],['300 գ','300 г','300 g']],
+['ps','o',1200,['Նրբերշիկով պիդե','Пиде с сосиской','Sausage pide'],['300 գ','300 г','300 g']],
+['pv','o',1200,['Բանջարեղենային պիդե','Овощное пиде','Vegetable pide'],['300 գ','300 г','300 g']],
+['lm','l',1000,['Լահմաջո','Лахмаджо','Lahmajo'],['200 գ','200 г','200 g']],
+['lc','l',1200,['Լահմաջո պանրով','Лахмаджо с сыром','Lahmajo with cheese'],['220 գ','220 г','220 g']],
+['cs','c',2800,['Շաուրմա կոմբո','Шаурма комбо','Shawarma combo'],['Շաուրմա, ֆրի, Միքս սոուս, Coca-Cola 0.25 լ','Шаурма, фри, соус Микс, Coca-Cola 0,25 л','Shawarma, fries, Mix sauce, Coca-Cola 0.25 l']],
+['cb','c',3500,['Բուրգեր կոմբո','Бургер комбо','Burger combo'],['Դաբլ սմեշ բուրգեր, ֆրի, Միքս սոուս, Coca-Cola 0.25 լ','Двойной смэш-бургер, фри, соус Микс, Coca-Cola 0,25 л','Double smash burger, fries, Mix sauce, Coca-Cola 0.25 l']],
+['ch','c',2500,['Հոթ-դոգ կոմբո','Хот-дог комбо','Hot dog combo'],['350 գ','350 г','350 g']],
+['h1','h',1400,['Դասական հոթ-դոգ','Классический хот-дог','Classic hot dog'],dog('Հավի նրբերշիկ','Куриная сосиска','Chicken sausage')],
+['h3','h',1750,['Տավարի հոթ-դոգ','Хот-дог с говядиной','Beef hot dog'],dog('Տավարի նրբերշիկ','Говяжья сосиска','Beef sausage')],
+['h2','h',1750,['Հոթ-դոգ խոզի մսով և պանրով','Хот-дог со свининой и сыром','Pork and cheese hot dog']],
+['fr','f',700,['Կարտոֆիլ ֆրի','Картофель фри','French fries'],['Մատուցվում է սոուսով','Подаётся с соусом','Served with sauce']],
+['k2','f',500,['Սոուս Manghal Club','Соус Manghal Club','Manghal Club sauce'],['Մածուն, վարունգ, կանաչի, համեմունքներ','Мацун, огурец, зелень, специи','Yoghurt, cucumber, herbs, spices']],
+['k1','f',400,['Սոուս Ketchup Mix','Соус Ketchup Mix','Ketchup Mix sauce'],['Կետչուպ և մայոնեզ','Кетчуп и майонез','Ketchup and mayonnaise']],
+['k3','f',300,['Պանրային սոուս','Сырный соус','Cheese sauce']],
+['c5','d',600,v('Coca-Cola','0.5')],['z5','d',600,v('Coca-Cola Zero','0.5')],['f5','d',600,v('Fanta','0.5')],['m5','d',600,v('Fanta Mandarin','0.5')],['fp','d',600,v('Fanta Pomegranate','0.5')],['s5','d',600,v('Sprite','0.5')],
+['c2','d',400,v('Coca-Cola','0.25')],['z2','d',400,v('Coca-Cola Zero','0.25')],['f2','d',400,v('Fanta','0.25')],['s2','d',400,v('Sprite','0.25')],['wa','d',400,v('BonAqua','0.5')],
+['ja','d',550,['Добрый խնձոր 0.33 լ','Добрый яблоко 0,33 л','Dobry apple 0.33 l']],['jm','d',550,['Добрый մուլտիմրգային 0.33 լ','Добрый мультифрут 0,33 л','Dobry multifruit 0.33 l']],['jt','d',550,['Добрый տոմատ 0.33 լ','Добрый томат 0,33 л','Dobry tomato 0.33 l']],
+['t1','d',700,['FuzeTea անտառային հատապտուղ 0.5 լ','FuzeTea лесные ягоды 0,5 л','FuzeTea forest berries 0.5 l']],['t2','d',700,['FuzeTea դեղձ 0.5 լ','FuzeTea персик 0,5 л','FuzeTea peach 0.5 l']],
+['p1','d',700,['Pulpy նարինջ 0.45 լ','Pulpy апельсин 0,45 л','Pulpy orange 0.45 l']],['p2','d',700,['Pulpy մանգո և արքայախնձոր 0.45 լ','Pulpy манго и ананас 0,45 л','Pulpy mango and pineapple 0.45 l']],
+['tn','d',450,['Թան 330 մլ','Тан 330 мл','Tan yoghurt drink 330 ml']],['tm','d',600,['Թան անանուխ-լայմ 330 մլ','Тан мята-лайм 330 мл','Mint and lime tan 330 ml']],['b3','d',1100,['Գարեջուր Dahook 0.33 լ','Пиво Dahook 0,33 л','Dahook beer 0.33 l']],['b5','d',1300,['Գարեջուր Dahook 0.5 լ','Пиво Dahook 0,5 л','Dahook beer 0.5 l']],['be','d',2000,['Գարեջուր Dahook 1 լ','Пиво Dahook 1 л','Dahook beer 1 l']]
+].map(([id,c,price,n,ing])=>({id,c,price,n,ing}));
+IMG.b3=IMG.b5=IMG.be;
+const SHOW={sd:['I1','I2','I3','I4','I5','I6']}; // drop order of the ingredients; L5 is the whole burger
+// ingredient (back to front): width, centre from the top (shares of the burger), height / width, how flat it is pressed when closed. fx/stack.py bakes L5 from the same numbers
+const ING={I1:[.92,545/690,202/700,1],I2:[.96,445/690,191/760,1],I3:[.84,382/690,152/660,.85],I4:[.86,352/690,138/640,.8],I6:[.86,195/690,254/680,1],I5:[.95,300/690,182/760,.62]};
+const COOK='adj',shown=id=>SHOW[id]||id===COOK;
+const HERO=[['adj','Hadj'],['meg','Hmeg'],['pep','Hpep']];
+const plus='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',hrt='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-10.700A4.500 4.500 0 0112 6.700a4.500 4.500 0 018 2.600C20 15 12 20 12 20z"/></svg>',cross='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+let S={lang:'hy',cart:{},fav:[],mode:'pick',name:'',tel:'',addr:'',note:'',reg:false},cat='all',tab='home',cur=null,last=0;
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Burger show: fire on a canvas, photo layers dropping into place */
+const stage=id=>`<div class="show" data-show="${id}"><canvas></canvas><div class="floor"></div><div class="stk"><div class="bob">${Object.entries(ING).map(([k,v])=>`<img src="${IMG[k]}" alt="" data-l="${k}" style="width:${v[0]*100}%;top:${v[1]*100}%">`).join('')}<img src="${IMG.L5}" alt="" data-l="L5"></div></div><canvas></canvas></div>`;
+const puff=(r,g,b)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,`rgba(${r},${g},${b},1)`);q.addColorStop(.4,`rgba(${r},${g*.7|0},${b*.5|0},.45)`);q.addColorStop(1,`rgba(${r},${g*.4|0},0,0)`);x.fillStyle=q;x.fillRect(0,0,64,64);return c};
+const HOT=[puff(255,160,62),puff(255,130,30),puff(200,50,12)];
+const play=box=>{if(!box)return;box.stop?.();const L=k=>box.querySelector(`[data-l=${k}]`),order=SHOW[box.dataset.show],whole=L('L5');
+ if(calm&&whole){whole.style.opacity=1;order.forEach(k=>L(k).style.opacity=0);return}
+ const cs=box.querySelectorAll('canvas'),bk=cs[0],fr=cs[cs.length-1],bx=bk.getContext('2d'),fx=fr.getContext('2d'),D=Math.min(devicePixelRatio||1,1.5);let W=0,H=0,raf=0,seen=true,prev=0,time=0,heat=0,step=0,F=[],E=[],an=[];
+ const size=()=>{W=box.clientWidth;H=box.clientHeight;for(const c of[bk,fr]){c.width=W*D;c.height=H*D}bx.scale(D,D);fx.scale(D,D)};size();
+ const base=()=>H*(parseFloat(getComputedStyle(box).getPropertyValue('--y'))/100)+Math.min(W*.88,390)*.33;
+ let by0=base();const rnd=(a,b)=>a+Math.random()*(b-a);
+ const burst=n=>{for(let i=0;i<n;i++){const a=rnd(-Math.PI,0),v=rnd(60,330);E.push({x:W/2+rnd(-W*.28,W*.28),y:by0-rnd(0,30),vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,l:rnd(.5,1.3),t:0,r:rnd(1,2.6)})}};
+ box.classList.remove('live');if(whole)whole.style.opacity='scrub' in box.dataset?1:0;const at=[.25,.55,.85,1.08,1.31,1.68],T=.4;
+ const scrub='scrub' in box.dataset;if(!scrub)order.forEach((k,i)=>{const im=L(k),z=` scaleY(${ING[k][3]})`;im.style.opacity=1;an.push(im.animate([{transform:`translateY(${-H*.95}px) rotate(${i%2?9:-8}deg)`+z,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translateY(0) rotate(0) scale(1.03,.93)'+z,offset:.62,easing:'ease-out'},{transform:'translateY(-5px) scale(.99,1.03)'+z,offset:.8},{transform:z}],{duration:T*1000/.62,delay:at[i]*1000,fill:'both'}))});
+ const cues=scrub?[]:[...at.map((a,i)=>[a+T,()=>{burst(i===5?80:16);heat=Math.min(1.6,heat+(i===5?1.1:.25))}]),[at[5]+T+.04,()=>{whole.style.opacity=1}],[at[5]+T+.25,()=>{order.forEach(k=>L(k).style.opacity=0);box.classList.add('live')}]];
+ const frame=now=>{raf=0;if(!box.isConnected)return box.stop();if(!seen||document.hidden)return;const dt=Math.min(.04,(now-(prev||now))/1000);prev=now;time+=dt;if(box.tick){const y=box.tick(dt,()=>{burst(90);heat=1.8},()=>{burst(30);heat=1.4});if(y!=null)by0=y}while(step<cues.length&&time>=cues[step][0])cues[step++][1]();
+  heat+=((box.heat??(time<.25?.9:.5))-heat)*dt*1.4;let n=heat*230*dt;while(n>0){if(Math.random()<n){const u=rnd(-1,1);F.push({x:W/2+u*W*.43,y:by0+rnd(0,16),v:rnd(130,330)*(1.25-Math.abs(u)*.75)*(.6+heat*.6),s:rnd(34,84)*(.75+heat*.3),l:rnd(.55,1.05),t:0,p:rnd(0,6)})}n--}
+  if(Math.random()<dt*9)E.push({x:rnd(W*.1,W*.9),y:by0,vx:rnd(-12,12),vy:rnd(-90,-45),l:rnd(1.4,3),t:0,r:rnd(.8,1.9),f:1});
+  bx.clearRect(0,0,W,H);bx.globalCompositeOperation='lighter';F=F.filter(p=>(p.t+=dt)<p.l);for(const p of F){const k=p.t/p.l,s=p.s*(1-k*.7);p.y-=p.v*dt;p.x+=Math.sin(p.t*7+p.p)*22*dt;bx.globalAlpha=(1-k)*.5*Math.min(1,k*8);bx.drawImage(HOT[k<.28?0:k<.62?1:2],p.x-s/2,p.y-s*.9,s,s*1.7)}bx.globalAlpha=1;
+  fx.clearRect(0,0,W,H);fx.globalCompositeOperation='lighter';E=E.filter(p=>(p.t+=dt)<p.l);for(const p of E){const k=p.t/p.l;if(!p.f)p.vy+=260*dt;p.x+=(p.vx+(p.f?Math.sin(p.t*3+p.r*9)*16:0))*dt;p.y+=p.vy*dt;fx.globalAlpha=1-k;fx.fillStyle=k<.4?'#ffd27a':'#ff7a1a';fx.beginPath();fx.arc(p.x,p.y,p.r,0,7);fx.fill()}fx.globalAlpha=1;raf=requestAnimationFrame(frame)};
+ const wake=()=>{if(!raf&&seen&&!document.hidden){prev=0;raf=requestAnimationFrame(frame)}};
+ const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;an.forEach(a=>{if(a.playState!=='finished')seen?a.play():a.pause()});wake()});io.observe(box);document.addEventListener('visibilitychange',wake);
+ const ro=new ResizeObserver(()=>{if(box.clientWidth&&(box.clientWidth!==W||box.clientHeight!==H)){size();if(!scrub)by0=base()}});ro.observe(box);
+ box.stop=()=>{cancelAnimationFrame(raf);raf=0;io.disconnect();ro.disconnect();document.removeEventListener('visibilitychange',wake);an.forEach(a=>a.cancel())};wake()};
+const li=()=>['hy','ru','en'].indexOf(S.lang),t=k=>T[S.lang][k],by=id=>M.find(m=>m.id===id);
+const flat=m=>m.c==='d'&&m.id!=='tn'&&m.id!=='tm'?' dr':'';
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0֏';
+const price=m=>m.price?`<span class="price">${fmt(m.price)}</span>`:`<span class="ask">${t('ask')}</span>`;
+const add=m=>`<button class="add" data-inc="${m.id}" aria-label="${t('add')}: ${m.n[li()]}">${plus}</button>`;
+const qty=m=>S.cart[m.id]?`<div class="q"><button data-dec="${m.id}" aria-label="−1">−</button><b>${S.cart[m.id]}</b><button data-inc="${m.id}" aria-label="+1">+</button></div>`:add(m);
+const heart=m=>`<button class="heart${S.fav.includes(m.id)?' on':''}" data-fav="${m.id}" aria-pressed="${S.fav.includes(m.id)}" aria-label="${t('save')}: ${m.n[li()]}">${hrt}</button>`;
+const card=m=>`<div class="card${flat(m)}"><button class="pic" data-open="${m.id}" aria-label="${m.n[li()]}"><img src="${IMG[m.id]}" alt=""></button>${heart(m)}<h3>${m.n[li()]}</h3><div class="ft">${price(m)}${qty(m)}</div></div>`;
+const row=m=>`<div class="row${flat(m)}"><button class="pic" data-open="${m.id}" aria-label="${m.n[li()]}"><img src="${IMG[m.id]}" alt=""></button><div><h3>${m.n[li()]}</h3>${price(m)}</div>${qty(m)}</div>`;
+const lines=()=>M.filter(m=>S.cart[m.id]);
+const total=()=>{const l=lines(),s=l.reduce((a,m)=>a+m.price*S.cart[m.id],0),q=l.some(m=>!m.price);return s?fmt(s)+(q?' '+t('plus'):''):t('ask')};
+// the whole menu is one continuous list: a chip jumps to its section, and scrolling moves the chip
+const mark=()=>$('chips').querySelectorAll('button').forEach(b=>{const o=b.dataset.cat===cat;b.classList.toggle('on',o);o?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+const chip=()=>{const c=$('chips').querySelector('.on');if(c)$('chips').scrollTo({left:c.offsetLeft-$('chips').offsetLeft-18,behavior:calm?'auto':'smooth'})};
+let hold=0;const edge=()=>document.querySelector('.stick').getBoundingClientRect().bottom;
+const jump=(k,smooth)=>{const m=$('main'),h=$('all').querySelector(`[data-sect="${k}"]`);hold=performance.now()+(smooth&&!calm?2500:150);m.scrollTo({top:h?m.scrollTop+h.getBoundingClientRect().top-$('main').getBoundingClientRect().top-document.querySelector('.stick').offsetHeight-8:0,behavior:smooth&&!calm?'smooth':'auto'})};
+const spy=()=>{if(tab!=='menu'||cat==='fav'||performance.now()<hold)return;const m=$('main'),y=edge()+40;let k='all';if(m.scrollTop>8){for(const h of $('all').querySelectorAll('[data-sect]'))if(k==='all'||h.getBoundingClientRect().top<=y)k=h.dataset.sect}if(k!==cat){cat=k;mark();chip()}};
+const list=()=>{const q=$('find').value.trim().toLowerCase();mark();
+ const hit=M.filter(m=>(cat!=='fav'||S.fav.includes(m.id))&&(!q||m.n.concat(m.ing||[]).join(' ').toLowerCase().includes(q)));
+ $('all').innerHTML=hit.length?C.map(c=>{const r=hit.filter(m=>m.c===c[0]);return r.length?`<h2 style="margin-top:22px" data-sect="${c[0]}">${c[2+li()]}</h2><div class="grid">${r.map(card).join('')}</div>`:''}).join(''):`<p style="padding:34px 0">${t('none')}</p>`};
+const draw=()=>{const n=lines().reduce((a,m)=>a+S.cart[m.id],0);$('n').hidden=!n;$('n').textContent=n;if(n>last){$('n').classList.remove('pop');void $('n').offsetWidth;$('n').classList.add('pop')}last=n;
+ $('bar').hidden=!n||tab==='cart'||tab==='info';$('bar').innerHTML=`<span>${t('cart')}, ${n}</span><span>${total()}</span>`;
+ $('top1').innerHTML=M.filter(m=>m.c==='c').map(card).join('');$('top2').innerHTML=M.filter(m=>m.c==='s').map(card).join('');list();
+ {const a=$('story').querySelector('.act');if(a)a.innerHTML=bar(by('sd'));const k=$('make').querySelector('.act');if(k)k.innerHTML=bar(by(COOK))}$('empty').hidden=!!n;$('full').hidden=!n;$('lines').innerHTML=lines().map(row).join('');$('total').textContent=total();
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));$('laddr').hidden=S.mode!=='del';$('paddr').hidden=S.mode==='del';$('paddr').textContent=t('pickAt');keep()};
+const digs=v=>{let d=v.replace(/\D/g,'').replace(/^0+/,'');return d.startsWith('374')?d.length>=11?d.slice(3,11):d:d.slice(0,8)},duo=d=>d.replace(/(..)(?=.)/g,'$1 '),full=v=>{const d=digs(v);return d?'+374 '+duo(d):''},telOk=v=>{const d=digs(v);return d.length===8&&!d.startsWith('374')};
+const telIn=e=>{const i=e.target,end=i.selectionStart===i.value.length;if(end||e.type==='blur')i.value=duo(digs(i.value))};
+const FACE='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c1-4 4.200-6 8-6s7 2 8 6"/></svg>';
+const me=()=>{const b=$('me'),l=S.reg?t('regMe'):t('reg');b.classList.toggle('on',S.reg);b.setAttribute('aria-label',l);b.innerHTML=FACE;$('join').hidden=S.reg;$('regh').textContent=l;$('regok').textContent=S.reg?['Պահպանել','Сохранить','Save'][li()]:t('reg');$('regdel').hidden=!S.reg;$('regx').setAttribute('aria-label',t('close'))};
+const bad=on=>{$('etel').hidden=!on;on?$('rtel').setAttribute('aria-invalid','true'):$('rtel').removeAttribute('aria-invalid')};
+const signup=()=>{$('rtel').value=duo(digs(S.tel));bad(0);me();$('reg').showModal()};
+const words=()=>{document.documentElement.lang=S.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));$('find').setAttribute('aria-label',t('find'));$('copy').textContent=t('copy');me();
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
+ $('hero').innerHTML=HERO.map(([id,p])=>{const m=by(id);return `<article>${SHOW[id]?`<button data-open="${id}" aria-label="${m.n[li()]}">${stage(id)}</button>`:`<button data-open="${id}" aria-label="${m.n[li()]}"><img src="${IMG[p]}" alt=""></button>`}<div class="cap"><div><h2>${m.n[li()]}</h2><span>${m.price?fmt(m.price):t('ask')}</span></div>${add(m)}</div></article>`}).join('');tell();
+ $('cats').innerHTML=C.map(c=>`<button data-sec="${c[0]}"><span><img src="${IMG[c[1]]}" alt=""${c[0]==='d'?' style="object-fit:contain;padding:6px;background:#fff"':''}></span>${c[2+li()]}</button>`).join('');
+ $('chips').innerHTML=[['all',t('all')],...C.map(c=>[c[0],c[2+li()]]),['fav',t('fav')]].map(([k,n])=>`<button data-cat="${k}">${n}</button>`).join('');draw()};
+const go=k=>{tab=k;document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===k));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===k));$('main').scrollTop=0;document.querySelector('nav').style.setProperty('--i',['home','menu','cart','info'].indexOf(k));draw();enter($(k));if(k==='home')tell();night()};
+const bar=m=>`<div class="bar"><div style="flex:1;font-size:20px">${price(m)}</div>${S.cart[m.id]?qty(m):`<button class="btn" style="width:auto" data-inc="${m.id}">${t('add')}</button>`}</div>`;
+const sheet=()=>{const m=by(cur),d=$('item');if(d.open&&d.dataset.id===cur){d.classList.add('still');d.querySelector('.bar').outerHTML=bar(m);d.querySelector('[data-fav]').outerHTML=heart(m);return}
+ d.dataset.id=cur;d.className=flat(m).trim()+(shown(cur)?' dark':'');d.innerHTML=`${cur===COOK?oven():SHOW[cur]?stage(cur):`<div class="big"><img src="${IMG[cur]}" alt=""></div>`}<button class="heart x1" data-close aria-label="${t('close')}">${cross}</button>${heart(m)}<div class="in"><h2>${m.n[li()]}</h2>${m.ing?`<p style="margin-top:8px;color:var(--mut)">${m.ing[li()]}</p>`:''}${bar(m)}</div>`};
+/* Scroll story: the finger pulls the burger apart, names its parts and slams it shut */
+const PART=[ // from the top: layer, name, label side, where the line points (share of the width), tilt
+['I6',['Կարտոֆիլային հաց','Картофельная булочка','Potato bun'],0,.46,-3],
+['I5',['Թարմ հազար','Свежий салат','Fresh lettuce'],1,.74,2],
+['I4',['Կարմիր սոխ','Красный лук','Red onion'],0,.22,-2],
+['I3',['Լոլիկ','Помидор','Tomato'],1,.8,2],
+['I2',['Տավարի կոտլետ, գաուդա','Говяжья котлета, гауда','Beef patty, gouda'],0,.7,-1.5],
+['I1',['Երկրորդ կոտլետ','Вторая котлета','Second patty'],1,.7,1]];
+const tellB=()=>{const st=$('story'),pin=st.firstElementChild,main=$('main'),m=by('sd');st.querySelector('.show')?.stop?.();
+ const V=main.clientHeight,flatten=calm||V<430;if(!V)return;st.classList.toggle('flat',flatten);
+ pin.innerHTML=stage('sd')+`<svg class="ln" aria-hidden="true">${PART.map(()=>'<g opacity="0"><path/><circle r="3.200"/></g>').join('')}</svg>${PART.map(p=>`<span class="lab" style="opacity:0">${p[1][li()]}</span>`).join('')}<h2>${m.n[li()]}</h2><div class="hint">${t('hint')}<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div><div class="act">${bar(m)}</div>`;
+ const box=pin.querySelector('.show');pin.style.height=(flatten?Math.max(300,V*.92):V)+'px';st.style.height=flatten?'auto':V*3.1+'px';if(flatten)return play(box);
+ box.dataset.scrub='';box.querySelectorAll('.stk img').forEach(i=>i.style.transition='none');const q=k=>box.querySelector(`[data-l=${k}]`),stk=box.querySelector('.stk'),gs=[...pin.querySelectorAll('.ln g')],ls=[...pin.querySelectorAll('.lab')],h2=pin.querySelector('h2'),hint=pin.querySelector('.hint'),act=pin.querySelector('.act');
+ const W=pin.clientWidth,dock=88,H=V-dock,cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a))),mix=(a,b,k)=>a+(b-a)*k,R=.69;
+ const U0=Math.min(W*.92,(H-190)/R,440),h0=U0*R,M=H*.5,gap=Math.max(20,Math.min(44,H*.058)),sum=PART.reduce((a,p)=>a+ING[p[0]][0]*ING[p[0]][2],0),U1=Math.min(W*.82,(H-46-5*gap)/sum),k1=U1/U0;
+ stk.style.width=U0+'px';hint.style.bottom=dock+14+'px';act.style.bottom=dock+(V>620?54:12)+'px';box.classList.remove('live');q('L5').style.transform=`translateY(${M-h0/2}px)`;
+ let y0=(H-(sum*U1+5*gap)+26)/2;const lay=PART.map(p=>{const[w,c,a]=ING[p[0]],hh=w*a*U1,o={el:q(p[0]),w:w*U1,top:y0,mid:y0+hh/2,h:hh,dom:c*h0,rest:M+(c-.5)*h0,rot:p[4],q:ING[p[0]][3]};y0+=hh+gap;return o});
+ const size=ls.map(l=>[l.offsetWidth,l.offsetHeight]);let cur=null,hit=false,open=null;
+ const goal=()=>cl(main.scrollTop-st.offsetTop+main.offsetTop,0,st.offsetHeight-V);
+ box.tick=(dt,slam,spark)=>{const g=goal();if(cur===null){cur=g;hit=g>.84}else cur+=(g-cur)*Math.min(1,dt*13);const p=cur,a=cl(p,.07,.36),shut=cl(p,.62,.82),e=shut?1-shut**3:1-(1-a)**3;
+  if(p>.84&&!hit){hit=true;slam();stk.animate([{scale:'1 1'},{scale:'1.06 .9'},{scale:'.98 1.05'},{scale:'1 1'}],{duration:420,easing:'ease-out'})}else if(p<.8)hit=false;
+  const sh=Math.max(1-cl(p,.03,.07),cl(p,.82,.86)),op=sh<1;q('L5').style.opacity=sh;if(op!==open){open=op;lay.forEach(l=>l.el.style.opacity=op?1:0);if(op)spark?.()}
+  const k=mix(1,k1,e);lay.forEach((l,i)=>{l.el.style.transform=`translateY(${mix(l.rest,l.mid,e)-l.dom}px) rotate(${l.rot*e}deg) scale(${k},${k*mix(l.q,1,e)})`});
+  const out=1-cl(p,.58,.63);
+  PART.forEach((d,i)=>{const o=cl(p,.25+i*.022,.31+i*.022)*out,[w,hh]=size[i],L=lay[i],l=!d[2],x=l?14:W-14-w,y=L.top-(i?gap*.5:15),ax=W/2+(d[3]-.5)*L.w,ay=L.top+L.h*(i?.3:.22),ex=l?14+w+5:W-14-w-5;ls[i].style.opacity=o;ls[i].style.transform=`translate(${x+(1-o)*(l?-18:18)}px,${y-hh/2}px)`;const G=gs[i];G.setAttribute('opacity',o);G.firstChild.setAttribute('d',`M${ex} ${y}L${mix(ex,ax,o)} ${mix(y,ay,o)}`);G.lastChild.setAttribute('cx',ax);G.lastChild.setAttribute('cy',ay)});
+  const s1=1-cl(p,.05,.12),s2=cl(p,.84,.9),hd=Math.max(s1,s2);h2.style.opacity=hd;h2.style.transform=`translateY(${(1-hd)*-26}px)`;hint.style.opacity=s1;act.style.opacity=s2;act.style.transform=`translateY(${(1-s2)*30}px)`;act.style.visibility=s2>.05?'visible':'hidden';
+  const B=lay[5];return mix(M+.46*h0,Math.min(H+6,B.mid+B.h*.45),e)};
+ play(box);box.tick(0,()=>{})};
+/* Khachapuri: from a ball of dough to the baked dish. Frames K00-K51 are made by kh/mk.py out of the dish's own photo */
+const STEP=[ // start, end, first frame, last frame, caption
+[0,.07,0,0,['Խմոր','Тесто','The dough']],[.07,.2,0,19,['Բացում ենք խմորը','Раскатываем тесто','Rolling it out']],[.2,.35,19,35,['Նավակի ձև ենք տալիս','Лепим лодочку','Shaping the boat']],
+[.36,.52,35,41,['Լցնում ենք պանիրը','Насыпаем сыр','Filling with cheese']],[.53,.75,41,49,['Թխում ենք վառարանում','Печём в печи','Baking in the oven']],[.76,.88,49,50,['Ավելացնում ենք ձուն ու կարագը','Добавляем яйцо и масло','Adding egg and butter']]];
+const DROP=[['y1',.77,.4245,.3740,.1372,.2419],['y2',.795,.5702,.4329,.0904,.2053],['bt',.83,.4979,.5122,.1,.1890]]; // sprite, landing start, place on the photo
+const KF={};const kf=k=>{if(!KF[k]){const i=new Image;i.src=IMG[k];i.decode?.().catch(()=>{});KF[k]=i}return KF[k]};
+const oven=()=>`<div class="show" data-show="${COOK}"><canvas></canvas><canvas class="cook"></canvas><canvas></canvas><div class="step"></div></div>`;
+const SHRED=[...Array(110)].map((_,i)=>{const f=n=>{const v=Math.sin(i*127.1+n*311.7)*43758.5;return v-Math.floor(v)},a=f(1)*6.283,q=Math.sqrt(f(2));return{x:.5+Math.cos(a)*q*.27,y:.52+Math.sin(a)*q*.13,s:f(3),r:f(4)*3.1,w:(f(5)-.5)*5,d:(f(6)-.5)*.2}});
+const FUME=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,240,225,.5)');g.addColorStop(1,'rgba(255,240,225,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return c})();
+const bake=(box,goal,after)=>{box.dataset.scrub='';const cv=box.querySelector('.cook'),x=cv.getContext('2d'),cap=box.querySelector('.step'),D=Math.min(devicePixelRatio||1,2),cl=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a))),name=k=>'K'+String(k).padStart(2,'0');let W=0,H=0,cur=null,clock=0,hit=0,was=-1;
+ for(let i=0;i<52;i++)kf(name(i));DROP.forEach(d=>kf(d[0]));
+ box.tick=(dt,slam,spark)=>{clock+=dt;const inSheet=!goal,g=goal?goal():calm?1:Math.min(1,Math.max(0,clock-.3)/8.5);cur=cur===null||inSheet?g:cur+(g-cur)*Math.min(1,dt*12);const p=cur;
+  if(box.clientWidth!==W||box.clientHeight!==H){W=box.clientWidth;H=box.clientHeight;cv.width=W*D;cv.height=H*D}
+  const V=goal?H-88:H,U=Math.min(W*.95,(V-(goal?190:box.closest('#make')?205:60))*1.9106,620),h=U/1.9106,cx=W/2,cy=goal?V*.5:V*(box.closest('#make')?.47:.54);if(U<20)return H/2;
+  let f=0,si=0;STEP.forEach((s,i)=>{if(p>=s[0]){si=i;f=s[2]+(s[3]-s[2])*cl(p,s[0],s[1])}});const oven=cl(p,.53,.58)*(1-cl(p,.72,.78)),done=cl(p,.88,.92);
+  box.heat=.07+oven*1.25+done*.3;
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.save();x.translate(cx,cy);
+  const press=si===1?Math.sin(cl(p,.07,.2)*Math.PI*5)*.022:0,zoom=1+.03*done+(si===0?Math.sin(clock*1.8)*.008:0);x.scale(zoom*(1+press),zoom*(1-press));
+  const roll=f<19,a=roll?Math.round(f):Math.floor(f),m=roll?0:f<35?cl(f-a,.3,.7):f-a,big=(v,p,q)=>{const t=v/19;return p+(q-p)*t*t*(3-2*t)};if(roll&&f){x.scale(big(f,170,430)/big(a,170,430),big(f,166,222)/big(a,166,222))}const put=(k,al)=>{const i=kf(k);if(al>0&&i.complete&&i.naturalWidth){x.globalAlpha=al;x.drawImage(i,-U/2,-h/2,U,h)}};put(name(a),1);if(m>.01)put(name(a+1),m);x.globalAlpha=1;
+  if(oven>0){x.globalCompositeOperation='source-atop';x.globalAlpha=oven*(.2+.05*Math.sin(clock*9)+.03*Math.sin(clock*23));const gr=x.createLinearGradient(0,h/2,0,-h/2);gr.addColorStop(0,'#ff6a10');gr.addColorStop(1,'#ff9a3000');x.fillStyle=gr;x.fillRect(-U/2,-h/2,U,h);x.globalCompositeOperation='source-over';x.globalAlpha=1}
+  if(p>.33&&p<.55)for(const s of SHRED){const k=cl(p,.345+s.s*.135,.385+s.s*.135);if(k<=0||k>=1)continue;const y=(s.y-.5)*h-(1-k*k)*(cy+h*.2),X=(s.x-.5)*U+s.d*U*(1-k),L=U*.024;x.save();x.translate(X,y);x.rotate(s.r+s.w*(1-k));x.lineCap='round';x.lineWidth=U*.0098;x.strokeStyle='#d3a968';x.beginPath();x.moveTo(-L,1.2);x.quadraticCurveTo(0,L*.4+1.2,L,1.2);x.stroke();x.strokeStyle='#fbe7ae';x.beginPath();x.moveTo(-L,0);x.quadraticCurveTo(0,L*.4,L,0);x.stroke();x.restore()}
+  if(done<1)DROP.forEach(([n,t0,l,t,w,hh])=>{const k=cl(p,t0,t0+.035),i=kf(n);if(k<=0||!i.complete)return;const b=cl(p,t0+.035,t0+.06),sq=Math.sin(b*Math.PI)*.12,X=(l+w/2-.5)*U,Y=(t+hh/2-.5)*h-(1-k*k)*(cy+h*.1),z=1+(1-k)*.5;x.save();if(k>.6&&k<1){x.globalAlpha=(k-.6)*.35;x.fillStyle='#5a3208';x.beginPath();x.ellipse((l+w/2-.5)*U,(t+hh/2-.5)*h,w*U*.45,hh*h*.4,0,0,7);x.fill()}x.globalAlpha=1;x.translate(X,Y);x.scale(z*(1+sq),z*(1-sq));x.drawImage(i,-w*U/2,-hh*h/2,w*U,hh*h);x.restore()});
+  put('K51',done);x.globalAlpha=1;x.restore();
+  const st=cl(p,.7,.76);if(st>0&&!calm)for(let i=0;i<7;i++){const k=(clock*.16+i/7)%1,s=U*(.16+k*.3);x.globalAlpha=st*Math.sin(k*Math.PI)*.2;x.drawImage(FUME,cx+(i%4-1.5)*U*.1+Math.sin(clock*.8+i*2)*14-s/2,cy-k*U*.6-s/2,s,s)}x.globalAlpha=1;
+  const n=(p>.53)+(p>.865);if(n>hit)n===1?slam():spark();hit=n;
+  if(si!==was){was=si;cap.textContent=STEP[si][4][li()]}const s=STEP[si],e0=si?s[0]:goal?.045:-1,ci=cl(p,e0,e0+.02)*(1-cl(p,s[1]-.008,s[1]+.008));cap.style.opacity=ci;cap.style.transform=`translateY(${(1-ci)*8}px)`;after?.(p,cl);
+  return cy+h*.5};
+ if(calm){const go=()=>{if(box.isConnected)box.tick(0,()=>{},()=>{})};kf('K51').decode?.().then(go,go);return}play(box)};
+const tellK=()=>{const st=$('make'),pin=st.firstElementChild,main=$('main'),m=by(COOK),V=main.clientHeight;st.querySelector('.show')?.stop?.();if(!V)return;const flatten=calm||V<430;st.classList.toggle('flat',flatten);
+ pin.innerHTML=oven()+`<h2>${m.n[li()]}</h2><div class="hint">${t('hint')}<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div><div class="act">${bar(m)}</div>`;pin.style.height=(flatten?Math.max(300,V*.92):V)+'px';st.style.height=flatten?'auto':V*4.6+'px';
+ const box=pin.querySelector('.show'),h2=pin.querySelector('h2'),hint=pin.querySelector('.hint'),act=pin.querySelector('.act');if(flatten){h2.style.display='none';return bake(box)}
+ hint.style.bottom='102px';act.style.bottom=88+(V>620?54:12)+'px';
+ bake(box,()=>Math.max(0,Math.min(1,(main.scrollTop-st.offsetTop+main.offsetTop)/(st.offsetHeight-V))),(p,cl)=>{const a=1-cl(p,.015,.045),b=cl(p,.89,.93),o=Math.max(a,b);h2.style.opacity=o;h2.style.transform=`translateY(${(1-o)*-26}px)`;hint.style.opacity=a;act.style.opacity=b;act.style.transform=`translateY(${(1-b)*30}px)`;act.style.visibility=b>.05?'visible':'hidden'});
+ box.tick(0,()=>{},()=>{})};
+const tell=()=>{tellB();tellK()};
+{let w=0,h=0;new ResizeObserver(()=>{const a=$('main').clientWidth,b=$('main').clientHeight;if(tab==='home'&&w&&(a!==w||Math.abs(b-h)>120))tell();w=a;h=b}).observe($('main'))}
+const night=()=>{const y=$('main').scrollTop+$('main').offsetTop,V=$('main').clientHeight;$('app').classList.toggle('night',tab==='home'&&['story','make'].some(k=>$(k).offsetTop<y+V*.75&&$(k).offsetTop+$(k).offsetHeight>y+V*.75))};$('main').addEventListener('scroll',()=>{night();spy()},{passive:true});$('main').addEventListener('scrollend',()=>hold=0);['touchstart','wheel'].forEach(k=>$('main').addEventListener(k,()=>hold=0,{passive:true}));
+const enter=el=>{el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');clearTimeout(enter.t);enter.t=setTimeout(()=>el.classList.remove('enter'),1100)};
+const fly=b=>{if(calm||$('item').open)return;const mk=b.closest('#make'),im=mk?{src:IMG.K51,dataset:{l:1},getBoundingClientRect:()=>mk.querySelector('canvas').getBoundingClientRect()}:b.closest('.card,.row,article,#story')?.querySelector('.pic img,[data-l=L5],article img');if(!im)return;const A=$('app').getBoundingClientRect(),r=im.getBoundingClientRect(),q=document.querySelector('nav [data-go=cart]').getBoundingClientRect(),c=new Image;c.src=im.src;c.className='fly';const w=Math.min(r.width,130);c.style.cssText=`${im.dataset.l?'object-fit:contain;box-shadow:none;':''}width:${w}px;height:${w}px;left:${r.left+r.width/2-w/2-A.left}px;top:${r.top+r.height/2-w/2-A.top}px`;$('app').append(c);
+ const x=q.left+q.width/2-r.left-r.width/2,y=q.top+q.height/2-r.top-r.height/2;c.animate([{transform:'scale(1)'},{transform:`translate(${x*.35}px,${y*.2-60}px) scale(.8) rotate(-10deg)`,offset:.4},{transform:`translate(${x}px,${y}px) scale(.12) rotate(14deg)`,opacity:.7}],{duration:650,easing:'cubic-bezier(.45,.05,.6,1)'}).onfinish=()=>c.remove()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.tagName==='DIALOG')return e.target.close();if(!b)return;const d=b.dataset;
+ if(d.lang){S.lang=d.lang;words()}
+ else if(d.go){if(d.go==='menu'&&cat!=='fav')cat='all';go(d.go);if(d.go==='menu')chip()}
+ else if(d.sec||d.cat){const was=cat,q=$('find').value,re=d.sec||q||was==='fav'||d.cat==='fav';cat=d.sec||d.cat;$('find').value='';if(d.sec)go('menu');else if(re){list();$('main').scrollTop=0;enter($('menu'))}else mark();if(cat!=='fav')jump(cat,!re);chip()}
+ else if(d.open){cur=d.open;$('item').dataset.id='';sheet();$('item').showModal();{const b=$('item').querySelector('.show');cur===COOK?bake(b):play(b)}}
+ else if(d.inc||d.dec){const id=d.inc||d.dec,v=(S.cart[id]||0)+(d.inc?1:-1);document.querySelector('.enter')?.classList.remove('enter');if(d.inc)fly(b);if(v>0)S.cart[id]=v;else delete S.cart[id];draw();if($('item').open)sheet()}
+ else if(d.fav){S.fav=S.fav.includes(d.fav)?S.fav.filter(x=>x!==d.fav):[...S.fav,d.fav];draw();if($('item').open)sheet()}
+ else if('reg' in d)signup();
+ else if(b.id==='regdel'){S.reg=false;['name','tel','addr'].forEach(k=>{S[k]='';$(k).value=''});keep();me();$('reg').close()}
+ else if(d.mode){S.mode=d.mode;draw()}
+ else if('close' in d)b.closest('dialog').close();
+ else if(b.id==='go'){if(S.mode==='del'&&!S.addr.trim()){$('addr').setCustomValidity(t('needAddr'));$('addr').reportValidity();return}
+  $('txt').textContent=['Manghal Club',...lines().map(m=>`${S.cart[m.id]} × ${m.n[li()]}${m.price?' — '+fmt(m.price*S.cart[m.id]):''}`),`${t('total')}: ${total()}`,S.mode==='del'?`${t('del')}: ${S.addr}`:t('pick'),S.name&&`${t('name')}: ${S.name}`,S.tel&&`${t('tel')}: ${S.tel}`,S.note&&`${t('note')}: ${S.note}`].filter(Boolean).join('\n');$('wa').href='https://wa.me/37444471717?text='+encodeURIComponent($('txt').textContent);$('copy').textContent=t('copy');$('done').showModal()}
+ else if(b.id==='copy'){const no=()=>$('copy').textContent=t('nocopy');try{navigator.clipboard.writeText($('txt').textContent).then(()=>$('copy').textContent=t('copied'),no)}catch(x){no()}}
+ else if(b.id==='clear'){S.cart={};S.note=$('note').value='';$('done').close();go('home')}});
+$('find').addEventListener('input',()=>{$('main').scrollTop=0;if(cat!=='fav')cat='all';list()});
+$('item').addEventListener('close',()=>$('item').querySelector('.show')?.stop?.());
+$('item').addEventListener('click',e=>{const b=e.target.closest('.show');if(b)cur===COOK?bake(b):play(b)});
+if(matchMedia('(pointer:coarse)').matches){const f=on=>e=>{if(e.target.matches('input,textarea'))document.body.classList.toggle('typing',on)};addEventListener('focusin',f(true));addEventListener('focusout',f(false))}
+$('regf').addEventListener('submit',e=>{e.preventDefault();if(!telOk($('rtel').value)){bad(1);return $('rtel').focus()}S.tel=full($('rtel').value);S.reg=true;$('tel').value=duo(digs(S.tel));keep();me();$('reg').close()});
+['tel','rtel'].forEach(k=>['input','blur'].forEach(v=>$(k).addEventListener(v,telIn)));S.tel=full(S.tel);
+$('rtel').addEventListener('input',()=>bad(0));
+['name','tel','addr','note'].forEach(k=>{$(k).value=k==='tel'?duo(digs(S.tel)):S[k];$(k).addEventListener('input',()=>{$(k).setCustomValidity('');S[k]=k==='tel'?full($(k).value):$(k).value;keep()})});
+$('eimg').src=IMG.sx;$('iimg').src=IMG.Hinfo;$('lya').src=IMG.Lya;$('lbuy').src=IMG.Lbuy;$('hrs').hidden=!HOURS;$('hrsv').textContent=HOURS;words();go('home');
+}</script></body></html>
